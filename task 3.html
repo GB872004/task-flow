@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Organize Your Tasks</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: Arial, sans-serif; line-height: 1.6;}
+    header {background: #007bff; color: white; padding: 60px 20px; text-align: center;}
+    header h1 {font-size: 2.5rem; margin-bottom: 10px;}
+    header p {font-size: 1.2rem; margin-bottom: 20px;}
+    header button {padding: 12px 25px; background: white; color: #007bff; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;}
+    
+    section {padding: 60px 20px; max-width: 1000px; margin: auto;}
+    .features, .reviews, .pricing {display: grid; gap: 20px;}
+    .features {grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));}
+    .feature, .review, .price {padding: 20px; border: 1px solid #ddd; border-radius: 10px; background: #f9f9f9; transition: transform 0.3s;}
+    .feature:hover, .price:hover {transform: translateY(-5px);}
+
+    .reviews {grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));}
+    .pricing {grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); text-align: center;}
+    .price h3 {margin-bottom: 10px;}
+    .price button {margin-top: 15px; padding: 10px 20px; border: none; background: #007bff; color: white; border-radius: 5px; cursor: pointer;}
+
+    footer {background: #333; color: white; text-align: center; padding: 30px 20px;}
+    footer a {color: #007bff; margin: 0 10px; text-decoration: none;}
+
+    /* Scroll animations */
+    .hidden {opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out;}
+    .show {opacity: 1; transform: translateY(0);}
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header>
+    <h1>TaskFlow</h1>
+    <p>Organize your tasks, boost your productivity.</p>
+    <button>Get Started</button>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features hidden">
+    <div class="feature">
+      <h3>📅 Smart Scheduling</h3>
+      <p>Easily plan and schedule your tasks with reminders and deadlines.</p>
+    </div>
+    <div class="feature">
+      <h3>✅ Task Tracking</h3>
+      <p>Track your progress and stay motivated as you complete tasks.</p>
+    </div>
+    <div class="feature">
+      <h3>☁️ Cloud Sync</h3>
+      <p>Access your tasks anywhere, on any device, with real-time syncing.</p>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews hidden">
+    <div class="review">
+      <p>“TaskFlow completely changed how I organize my day. Highly recommend!”</p>
+      <strong>- Alex J.</strong>
+    </div>
+    <div class="review">
+      <p>“The best task management app I’ve ever used. Clean, simple, powerful.”</p>
+      <strong>- Maria K.</strong>
+    </div>
+    <div class="review">
+      <p>“Great for both personal and team projects. A productivity lifesaver.”</p>
+      <strong>- Liam W.</strong>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing hidden">
+    <div class="price">
+      <h3>Free</h3>
+      <p>$0/month</p>
+      <p>Basic task management features</p>
+      <button>Choose Free</button>
+    </div>
+    <div class="price">
+      <h3>Pro</h3>
+      <p>$9/month</p>
+      <p>Advanced features & integrations</p>
+      <button>Choose Pro</button>
+    </div>
+    <div class="price">
+      <h3>Team</h3>
+      <p>$19/month</p>
+      <p>Collaboration & team tools</p>
+      <button>Choose Team</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Connect with us:</p>
+    <a href="#">Twitter</a> | <a href="#">LinkedIn</a> | <a href="#">Email</a>
+    <p>&copy; 2025 TaskFlow. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const sections = document.querySelectorAll('.hidden');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+
+</body>
+</html>
